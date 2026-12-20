@@ -1,0 +1,52 @@
+pipeline {
+
+    agent {
+        label 'jenkins-Agent'
+    }
+
+    tools {
+        jdk 'java17'
+        maven 'Maven3'
+    }
+
+    options {
+        skipDefaultCheckout(true)
+    }
+
+    stages {
+
+        stage('Cleanup Workspace') {
+            steps {
+                cleanWs()
+            }
+        }
+
+        stage('Checkout from SCM') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build Application') {
+            steps {
+                dir('register-app') {
+                    sh 'mvn -B clean package -DskipTests'
+                }
+            }
+        }
+
+        stage('Test Application') {
+            steps {
+                dir('register-app') {
+                    sh 'mvn -B test'
+                }
+            }
+        }
+
+        stage('Build Completed') {
+            steps {
+                echo 'Maven Multi-Module Build Completed Successfully!'
+            }
+        }
+    }
+}
