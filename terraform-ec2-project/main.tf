@@ -56,3 +56,17 @@ module "jenkins_worker" {
 
   depends_on = [module.security_group]
 }
+module "sonarqube" {
+  source = "./modules/ec2"
+
+  instance_type = "c7i-flex.large"
+  instance_name = "Sonar-Qube"
+  key_name      = var.key_name
+  ami_id        = var.ami_id
+
+  subnet_id          = data.aws_subnets.default.ids[0]
+  security_group_ids = [module.security_group.security_group_id]
+  user_data          = file("${path.module}/userdata/install.sh")
+
+  depends_on = [module.security_group]
+}

@@ -42,6 +42,17 @@ pipeline {
                 }
             }
         }
+	stage('Sonaqube-analysis') {
+            steps {
+                script {
+                    withSonaQubeEnv(credentialsId: 'jenkins-sonarqube-token'){
+		    sh "mvn sonar:sonar"
+		  }
+                }
+            }
+        }
+
+
 
         stage('Build Completed') {
             steps {
