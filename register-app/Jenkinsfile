@@ -42,18 +42,19 @@ pipeline {
                 }
             }
         }
-	stage('Sonaqube-analysis') {
-            steps {
-                script {
-                    withSonarQubeEnv(credentialsId: 'jenkins-sonarqube-token'){
-		    sh "mvn sonar:sonar"
-		  }
-                }
+	stage('SonarQube Analysis') {
+    steps {
+        dir('register-app') {
+            withSonarQubeEnv('sonarqube-server') {
+                sh '''
+                    mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:3.10.0.2594:sonar \
+                    -Dsonar.projectKey=register-app \
+                    -Dsonar.projectName=register-app
+                '''
             }
         }
-
-
-
+    }
+}
         stage('Build Completed') {
             steps {
                 echo 'Maven Multi-Module Build Completed Successfully!'
