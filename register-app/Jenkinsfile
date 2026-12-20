@@ -42,19 +42,27 @@ pipeline {
                 }
             }
         }
-	stage('SonarQube Analysis') {
-    steps {
-        dir('register-app') {
-            withSonarQubeEnv('sonarqube-server') {
+		stage('SonarQube Analysis') {
+    	steps {
+      	  dir('register-app') {
+           	 withSonarQubeEnv('sonarqube-server') {
                 sh '''
                     mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:3.10.0.2594:sonar \
                     -Dsonar.projectKey=register-app \
                     -Dsonar.projectName=register-app
                 '''
-            }
-        }
-    }
-}
+        		    }
+     		   }
+  		  }
+		}
+
+		stage("Quality Gate"){
+			steps{
+				script{
+					waitForQualityGate abortPipeline: false , credentialsId : 'jenkins-sonarqube-token'
+				}
+				}
+		}	
         stage('Build Completed') {
             steps {
                 echo 'Maven Multi-Module Build Completed Successfully!'
