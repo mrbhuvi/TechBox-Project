@@ -45,7 +45,7 @@ pipeline {
 	stage('Sonaqube-analysis') {
             steps {
                 script {
-                    withSonaQubeEnv(credentialsId: 'jenkins-sonarqube-token'){
+                    withSonarQubeEnv(credentialsId: 'jenkins-sonarqube-token'){
 		    sh "mvn sonar:sonar"
 		  }
                 }
